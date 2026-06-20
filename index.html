@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>DysCollège — Accompagner les élèves dys</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{
+  font-family:'OpenDyslexic';
+  src:url('https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-400-normal.woff2') format('woff2'),
+      url('https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-400-normal.woff') format('woff');
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'OpenDyslexic';
+  src:url('https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-700-normal.woff2') format('woff2'),
+      url('https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-700-normal.woff') format('woff');
+  font-weight:bold;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --bg:#f5f4f0;--sur:#fff;--sur2:#f0efe9;
+  --bd:rgba(0,0,0,.1);--bd2:rgba(0,0,0,.18);
+  --tx:#1a1917;--tx2:#6b6860;--tx3:#a09e98;
+  --pu:#534AB7;--pl:#EEEDFE;--pm:#AFA9EC;
+  --gn:#1D9E75;--gl:#E1F5EE;
+  --co:#D85A30;--al:#FAEEDA;--am:#633806;
+  --nav-h:64px;--top-h:52px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:16px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--sur);border-bottom:1px solid var(--bd);padding:0 1rem;height:var(--top-h);display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:.5rem}
+.logo{font-size:15px;font-weight:600}
+.back-btn{font-size:15px;color:var(--pu);cursor:pointer;display:none;align-items:center;gap:4px;font-weight:500;background:none;border:none;padding:4px 0}
+.back-btn.show{display:flex}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--gl);color:#085041;font-weight:500}
+.app{max-width:600px;margin:0 auto}
+.content{padding-top:calc(var(--top-h) + 1rem);padding-bottom:calc(var(--nav-h) + 1rem);padding-left:1rem;padding-right:1rem}
+.screen{display:none}.screen.active{display:block}
+.hint{font-size:13px;color:var(--tx2);background:var(--pl);border-radius:8px;padding:.75rem .875rem;line-height:1.6;margin-bottom:1rem}
+.src-badge{display:inline-flex;font-size:11px;background:var(--al);color:var(--am);padding:3px 10px;border-radius:20px;font-weight:500;margin-bottom:.75rem}
+.sec-t{font-size:15px;font-weight:600;margin-bottom:.625rem}
+
+.trouble-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+
+.adapt-cta{display:flex;align-items:center;gap:.875rem;background:linear-gradient(135deg,#534AB7,#7B6FE0);border-radius:12px;padding:1rem;margin-bottom:1.25rem;cursor:pointer;color:#fff}
+.adapt-cta:active{opacity:.9}
+.adapt-cta-ic{font-size:26px}
+.adapt-cta-t{font-size:14px;font-weight:600}
+.adapt-cta-s{font-size:12px;opacity:.85;margin-top:2px}
+.adapt-cta .di-arrow{color:#fff;opacity:.8}
+.trouble-card{border-radius:12px;padding:1rem;cursor:pointer;border:2px solid transparent;transition:transform .12s}
+.trouble-card:active{transform:scale(.97)}
+.tc-ic{font-size:26px;margin-bottom:.35rem}
+.tc-name{font-size:13px;font-weight:600;line-height:1.2}
+.tc-sub{font-size:11px;opacity:.75;margin-top:3px}
+
+.trouble-hdr{border-radius:12px;padding:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:12px}
+.th-ic{font-size:30px}
+.th-name{font-size:18px;font-weight:600;color:#fff}
+.th-sub{font-size:12px;color:rgba(255,255,255,.85);margin-top:2px}
+
+.disc-item{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:.875rem 1rem;margin-bottom:.625rem;cursor:pointer;display:flex;align-items:center;gap:.875rem}
+.disc-item:active{background:var(--sur2)}
+.di-ic{font-size:22px;flex-shrink:0}
+.di-name{font-size:14px;font-weight:600}
+.di-arrow{margin-left:auto;color:var(--tx3);font-size:18px}
+
+.result-hdr{border-radius:12px;padding:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.result-hdr .rh-ic{font-size:24px}
+.result-hdr .rh-t1{font-size:12px;color:rgba(255,255,255,.8)}
+.result-hdr .rh-t2{font-size:16px;font-weight:600;color:#fff}
+
+.conseil-card{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:1rem;margin-bottom:.75rem}
+.cc-title{font-size:13px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.625rem;display:flex;align-items:center;gap:6px}
+.row{display:flex;gap:8px;align-items:flex-start;margin-bottom:.5rem;font-size:14px;line-height:1.55}
+.row:last-child{margin-bottom:0}
+.row .rico{flex-shrink:0}
+.src-tag{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:10px;background:var(--sur2);color:var(--tx3);margin-left:4px;white-space:nowrap}
+.color-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.color-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+
+#searchInput{width:100%;font-size:16px;padding:.875rem 1rem;border:1px solid var(--bd2);border-radius:10px;margin-bottom:1rem;outline:none;font-family:'DM Sans',sans-serif}
+#searchInput:focus{border-color:var(--pu)}
+.sr-item{background:var(--sur);border:1px solid var(--bd);border-radius:10px;padding:.75rem .875rem;margin-bottom:.625rem}
+.sr-tags{display:flex;gap:6px;margin-bottom:.4rem;flex-wrap:wrap}
+.sr-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px}
+.sr-text{font-size:13px;line-height:1.55;color:var(--tx)}
+.sr-empty{text-align:center;color:var(--tx3);font-size:14px;padding:2rem 1rem}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--sur);border-top:1px solid var(--bd);display:flex;height:var(--nav-h);padding-bottom:env(safe-area-inset-bottom);max-width:600px;margin:0 auto}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:.4rem .2rem;color:var(--tx3);-webkit-user-select:none;user-select:none}
+.bn-item.active{color:var(--pu)}
+.bn-item .bn-ic{font-size:20px}
+.bn-item .bn-lb{font-size:10px;font-weight:500;text-align:center;line-height:1.2}
+
+#more-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.4)}
+#more-menu{display:none;position:fixed;bottom:0;left:0;right:0;z-index:201;background:var(--sur);border-radius:16px 16px 0 0;padding:1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));max-height:70vh;overflow-y:auto;max-width:600px;margin:0 auto}
+.more-handle{width:36px;height:4px;background:var(--bd2);border-radius:2px;margin:0 auto .875rem}
+.more-item{background:var(--sur2);border:1px solid var(--bd);border-radius:10px;padding:.75rem .875rem;margin-bottom:.5rem;cursor:pointer;display:flex;align-items:center;gap:.75rem;font-size:14px;font-weight:500}
+
+/* ── Adapter mon texte ── */
+.adapt-input-card,.adapt-options-card{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:1rem;margin-bottom:.75rem}
+.lbl{font-size:13px;color:var(--tx2);display:block;margin-bottom:.4rem;font-weight:500}
+#adaptInput{width:100%;min-height:140px;font-size:15px;padding:.75rem .875rem;border:1px solid var(--bd2);border-radius:8px;background:var(--sur);color:var(--tx);resize:vertical;line-height:1.6;outline:none;font-family:'DM Sans',sans-serif}
+#adaptInput:focus{border-color:var(--pu)}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.625rem}
+.opt-label{font-size:13px;color:var(--tx2);font-weight:500;flex-shrink:0;width:90px}
+.opt-row select{flex:1;font-size:14px;padding:.5rem .625rem;border:1px solid var(--bd2);border-radius:8px;background:var(--sur);color:var(--tx);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:.25rem}
+.chip{font-size:13px;font-weight:500;padding:.5rem .875rem;border-radius:20px;border:1.5px solid var(--bd2);color:var(--tx2);background:var(--sur);cursor:pointer;-webkit-user-select:none;user-select:none;transition:all .12s ease}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--pu);color:#fff;border-color:var(--pu);font-weight:600}
+.adapt-preview-wrap{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:4px;margin-bottom:.75rem}
+.adapt-preview{border-radius:9px;padding:1.25rem;min-height:120px;white-space:pre-wrap;word-break:break-word}
+.adapt-empty{color:var(--tx3);font-size:14px;font-style:italic}
+.adapt-actions{display:flex;gap:8px;margin-bottom:.5rem}
+.btn-sec{flex:1;font-size:13px;font-weight:500;padding:.7rem .5rem;border-radius:8px;border:1px solid var(--bd2);background:var(--sur);color:var(--tx);cursor:pointer}
+.btn-sec:active{background:var(--sur2)}
+.adapt-line-num{color:var(--tx3);font-size:.85em;margin-right:.5rem;-webkit-user-select:none;user-select:none}
+.adapt-syll-a{color:#185FA5;font-weight:600}
+.adapt-syll-b{color:#D85A30;font-weight:600}
+mark.adapt-kw{background:#FFF3B0;padding:0 2px;border-radius:3px;font-weight:600}
+
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="back-btn" id="backBtn" onclick="goBack()">‹ Retour</button>
+    <span class="logo" id="logo">🎓 DysCollège</span>
+  </div>
+  <span class="badge">5 sources</span>
+</div>
+
+<div class="app">
+<div class="content">
+
+<!-- HOME -->
+<div class="screen active" id="s-home">
+  <div class="src-badge">📚 Golliet · Peneveyre · Willig (AFPA) · LFZ Zurich · Ducos-Filippi (ESF)</div>
+  <div class="hint">Choisis un <strong>trouble</strong> puis une <strong>discipline</strong> (ou les conseils généraux) : tu obtiens instantanément les conseils tirés de tes documents — aucune IA, aucune connexion requise.</div>
+
+  <div class="adapt-cta" onclick="goNav('adapt')">
+    <div class="adapt-cta-ic">✨</div>
+    <div><div class="adapt-cta-t">Adapter mon texte</div><div class="adapt-cta-s">Police, taille, interligne, mots-clés — en direct</div></div>
+    <div class="di-arrow">›</div>
+  </div>
+
+  <div class="sec-t">1. Quel trouble ?</div>
+  <div class="trouble-grid" id="troubleGrid"></div>
+</div>
+
+<!-- DISCIPLINES (pour un trouble donné) -->
+<div class="screen" id="s-disc">
+  <div class="trouble-hdr" id="troubleHdr"></div>
+  <div class="sec-t">2. Dans quel contexte ?</div>
+  <div id="discList"></div>
+</div>
+
+<!-- CONSEILS (résultat) -->
+<div class="screen" id="s-result">
+  <div class="result-hdr" id="resultHdr"></div>
+  <div id="resultBody"></div>
+</div>
+
+<!-- FICHES (principes transversaux) -->
+<div class="screen" id="s-fiches">
+  <div class="src-badge">📚 Golliet · Peneveyre · Willig · LFZ Zurich · Ducos-Filippi</div>
+  <div class="sec-t">Principes universels — toutes disciplines</div>
+  <div id="fichesBody"></div>
+</div>
+
+<!-- ADAPTER MON TEXTE -->
+<div class="screen" id="s-adapt">
+  <div class="src-badge">📚 Mise en forme recommandée par tes documents</div>
+  <div class="sec-t">✨ Adapter mon texte</div>
+  <div class="hint">Colle ton texte (consigne, dictée, énoncé, extrait...) : l'aperçu s'adapte en direct selon les recommandations de Willig, LFZ Zurich et des fiches académiques. Imprime ou copie le résultat.</div>
+
+  <div class="adapt-input-card">
+    <label class="lbl">Ton texte original</label>
+    <textarea id="adaptInput" placeholder="Colle ou tape ton texte ici..." oninput="renderAdaptPreview()"></textarea>
+  </div>
+
+  <div class="adapt-options-card">
+    <label class="lbl">Options de présentation</label>
+    <div class="opt-row">
+      <span class="opt-label">Police</span>
+      <select id="optFont" onchange="renderAdaptPreview()">
+        <option value="'OpenDyslexic',sans-serif">OpenDyslexic (spécialisée dys)</option>
+        <option value="'Lexend',sans-serif">Lexend (lisibilité optimisée)</option>
+        <option value="'Andika',sans-serif">Andika (alphabétisation)</option>
+        <option value="'Comic Sans MS','Comic Neue',cursive">Comic Sans MS</option>
+        <option value="Arial,sans-serif" selected>Arial</option>
+        <option value="Verdana,sans-serif">Verdana</option>
+        <option value="Tahoma,sans-serif">Tahoma</option>
+        <option value="'Century Gothic',sans-serif">Century Gothic</option>
+      </select>
+    </div>
+    <div class="opt-row">
+      <span class="opt-label">Taille</span>
+      <select id="optSize" onchange="renderAdaptPreview()">
+        <option value="14">12-14 pt (Willig/LFZ)</option>
+        <option value="16" selected>14-16 pt</option>
+        <option value="19">16-18 pt</option>
+      </select>
+    </div>
+    <div class="opt-row">
+      <span class="opt-label">Interligne</span>
+      <select id="optLine" onchange="renderAdaptPreview()">
+        <option value="1.5" selected>1,5 (recommandé)</option>
+        <option value="1.8">1,8</option>
+        <option value="2">2</option>
+      </select>
+    </div>
+    <div class="opt-row">
+      <span class="opt-label">Fond</span>
+      <select id="optBg" onchange="renderAdaptPreview()">
+        <option value="#ffffff">Blanc</option>
+        <option value="#FFFBEB" selected>Crème (anti-éblouissement)</option>
+        <option value="#F0F9FF">Bleu très pâle</option>
+      </select>
+    </div>
+    <div class="chips" id="adaptChips">
+      <span class="chip on" data-opt="trous" onclick="toggleChip(this)">Mots-clés en gras</span>
+      <span class="chip" data-opt="syll" onclick="toggleChip(this)">Découpage syllabique</span>
+      <span class="chip" data-opt="numl" onclick="toggleChip(this)">Numéroter les lignes</span>
+      <span class="chip on" data-opt="nojust" onclick="toggleChip(this)">Forcer alignement gauche</span>
+    </div>
+  </div>
+
+  <div class="sec-t">Aperçu adapté</div>
+  <div class="adapt-preview-wrap">
+    <div class="adapt-preview" id="adaptPreview">
+      <div class="adapt-empty">Ton texte adapté apparaîtra ici…</div>
+    </div>
+  </div>
+  <div class="adapt-actions">
+    <button class="btn-sec" onclick="copyAdapted()">📋 Copier le texte adapté</button>
+    <button class="btn-sec" onclick="printAdapted()">🖨️ Imprimer</button>
+  </div>
+
+  <div class="sec-t" style="margin-top:1.25rem">💡 Pourquoi ces choix ?</div>
+  <div class="conseil-card">
+    <div class="row"><span>✅</span><span>Police sans sérif, taille 12-16, interligne 1,5 minimum : limite la confusion entre lettres similaires (b/d/p/q).<span class="src-tag">Willig + LFZ</span></span></div>
+    <div class="row"><span>✅</span><span>Arial, Comic Sans MS et OpenDyslexic sont explicitement recommandées par les fiches académiques et le guide LFZ Zurich.<span class="src-tag">LFZ + Acad.</span></span></div>
+    <div class="row"><span>✅</span><span>Alignement à gauche uniquement, jamais justifié : évite les espaces irréguliers qui perturbent le repérage visuel.<span class="src-tag">LFZ</span></span></div>
+    <div class="row"><span>✅</span><span>Fond légèrement coloré : réduit l'éblouissement et le phénomène de "vibration" du texte pour certains dyslexiques.<span class="src-tag">Pratique courante</span></span></div>
+    <div class="row"><span>✅</span><span>Mots-clés en gras : aide à repérer l'information essentielle sans relire l'intégralité du texte.<span class="src-tag">LFZ</span></span></div>
+    <div class="row"><span>✅</span><span>Découpage syllabique en couleurs alternées (bleu/orange) : isole visuellement chaque syllabe sans avoir à « lire » un séparateur, ce qui facilite le déchiffrage progressif.<span class="src-tag">Pratique courante</span></span></div>
+  </div>
+</div>
+
+
+  <div class="sec-t">🔍 Recherche libre</div>
+  <input type="text" id="searchInput" placeholder="Ex : dictée, code couleur, tableau, calculatrice…" oninput="doSearch()">
+  <div id="searchResults"></div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /app -->
+
+<nav class="bottom-nav">
+  <div class="bn-item active" data-nav="home" onclick="goNav('home')"><div class="bn-ic">🏠</div><div class="bn-lb">Accueil</div></div>
+  <div class="bn-item" data-nav="adapt" onclick="goNav('adapt')"><div class="bn-ic">✨</div><div class="bn-lb">Adapter</div></div>
+  <div class="bn-item" data-nav="search" onclick="goNav('search')"><div class="bn-ic">🔍</div><div class="bn-lb">Recherche</div></div>
+  <div class="bn-item" data-nav="fiches" onclick="goNav('fiches')"><div class="bn-ic">✅</div><div class="bn-lb">Fiches</div></div>
+  <div class="bn-item" data-nav="more" onclick="toggleMore()"><div class="bn-ic">⋯</div><div class="bn-lb">Plus</div></div>
+</nav>
+
+<div id="more-overlay" onclick="closeMore()"></div>
+<div id="more-menu">
+  <div class="more-handle"></div>
+  <div style="font-size:13px;font-weight:600;color:var(--tx3);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.06em">Tous les troubles</div>
+  <div id="more-trouble-list"></div>
+</div>
+
+<script>
+const TROUBLES = {
+  dyslexie:{name:'Dyslexie',icon:'📖',color:'#D85A30',bg:'#FBE5DC',sub:'Lecture, déchiffrage'},
+  dysortho:{name:'Dysorthographie',icon:'✍️',color:'#9333EA',bg:'#F3E8FF',sub:'Orthographe, copie'},
+  dysphasie:{name:'Dysphasie',icon:'💬',color:'#0D9488',bg:'#CCFBF1',sub:'Langage oral'},
+  dyspraxie:{name:'Dyspraxie',icon:'✋',color:'#EA580C',bg:'#FFEDD5',sub:'Gestes, espace'},
+  dysgraphie:{name:'Dysgraphie',icon:'✏️',color:'#BE185D',bg:'#FCE7F3',sub:'Geste graphique'},
+  tfe:{name:'Fonctions exécutives',icon:'🧩',color:'#78350F',bg:'#F5E9DC',sub:'Planification, mémoire'},
+  tdah:{name:'TDA/H',icon:'⚡',color:'#1D4ED8',bg:'#DBEAFE',sub:'Attention, agitation'},
+  dyscalculie:{name:'Dyscalculie',icon:'🔢',color:'#15803D',bg:'#DCFCE7',sub:'Nombres, calcul'}
+};
+
+const DISCIPLINES = {
+  general:{name:'Conseils généraux',icon:'⭐'},
+  francais:{name:'Français',icon:'📖'},
+  langues:{name:'Langues vivantes',icon:'🌍'},
+  maths:{name:'Mathématiques, Physique, SVT',icon:'📐'},
+  musique:{name:'Musique',icon:'🎵'},
+  arts:{name:'Arts plastiques',icon:'🎨'},
+  eps:{name:'EPS',icon:'🏃'},
+  hg:{name:'Histoire-Géographie',icon:'🗺️'}
+};
+
+// Structure : CONSEILS[trouble][discipline] = [ {icon, title, items:[{txt, src}]} , ... ]
+const CONSEILS = {
+
+dyslexie:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"L'élève dyslexique ne peut pas écrire et écouter en même temps : recopier un texte au tableau est une triple tâche (déchiffrer, écrire lettre à lettre, se concentrer) qui n'aide en rien à mémoriser.",src:'Willig'},
+      {txt:"La difficulté de lecture retentit dans toutes les matières, pas seulement en français : maths, histoire-géo, sciences, langues étrangères.",src:'Willig'},
+      {txt:"Troubles fréquemment associés : mémoire verbale à court terme, tables de multiplication, repérage dans le temps, langage oral, dysorthographie.",src:'Willig'},
+      {txt:"Ce trouble est très souvent associé à la dysorthographie.",src:'LFZ'},
+      {txt:"Statistiquement, tout enseignant a 1 à 2 élèves dyslexiques dans sa classe.",src:'LFZ'}
+    ]},
+    {icon:'📄',title:'Présentation des supports',items:[
+      {txt:"Donner les cours en polycopiés, idéalement avant le cours, en police Arial/Palatino/Helvetica taille 14-16, interligne 1,5 à 2.",src:'Willig'},
+      {txt:"Documents en Arial 12, interligne 1.5, justifiés à gauche uniquement, paragraphes aérés, phrases courtes.",src:'LFZ'},
+      {txt:"Simplifier les consignes par des phrases courtes et des mots simples, éviter les mots à double sens.",src:'LFZ'},
+      {txt:"Diviser les consignes complexes en sous-étapes.",src:'LFZ'},
+      {txt:"Mettre en avant par la couleur ou des cadres ce qu'il faut retenir.",src:'LFZ'}
+    ]},
+    {icon:'🎙️',title:'Lecture et oral',items:[
+      {txt:"Éviter de faire lire à voix haute, sauf sur un texte préparé à domicile, ou si l'élève est volontaire.",src:'Willig + LFZ'},
+      {txt:"Autoriser l'enregistrement audio des cours, ou écouter des livres en version MP3 pour les lectures obligatoires.",src:'Willig'},
+      {txt:"Lire la consigne à voix haute et vérifier que l'élève l'a bien comprise ; utiliser le retour vocal sur ordinateur/tablette.",src:'LFZ'},
+      {txt:"Autoriser la lecture à mi-voix des consignes ou des textes.",src:'LFZ'},
+      {txt:"Faire lire avec les oreilles : synthèse vocale, audiolivres.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'📝',title:'Évaluations',items:[
+      {txt:"Évaluer principalement à l'oral.",src:'Willig'},
+      {txt:"Pour les réponses écrites, juger le fond et non la forme : ne pas pénaliser l'orthographe.",src:'Willig'},
+      {txt:"Préférer les réponses « à trous » ou les QCM ; réduire la longueur des exercices à temps constant plutôt qu'accorder un tiers-temps.",src:'Willig'},
+      {txt:"Ne pas faire rattraper le travail en récréation ni donner de lignes à copier en punition.",src:'Willig'}
+    ]},
+    {icon:'💪',title:'Motivation et estime de soi',items:[
+      {txt:"Cibler les priorités sur le long terme avec parents, enseignant et enfant (ex : niveau de lecture suffisant pour l'autonomie, ou se centrer sur les maths si c'est le point fort).",src:'Willig'},
+      {txt:"Valoriser les points forts (oral, mathématiques, sciences) pour contourner les difficultés de lecture/écriture.",src:'Willig'},
+      {txt:"Lutter contre l'idée reçue « il est paresseux » : la difficulté est permanente et épuisante au quotidien.",src:'Willig'},
+      {txt:"Travailler la visualisation mentale : à chaque notion importante, créer des liens avec ce que l'élève sait déjà ou se construire une image mentale.",src:'Willig'},
+      {txt:"Renforcement positif quotidien, valoriser les progrès plutôt que la réussite absolue.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🪑',title:'Organisation de la classe',items:[
+      {txt:"Placer l'élève devant le professeur, face au tableau, à côté d'un camarade calme et concentré.",src:'Willig'},
+      {txt:"Fractionner le travail en petites séances selon les capacités d'attention, en particulier pour les devoirs du soir.",src:'Willig'},
+      {txt:"Entretenir une coordination régulière école-orthophoniste-famille.",src:'Willig'}
+    ]},
+    {icon:'🧬',title:'Avant les adaptations, la remédiation',items:[
+      {txt:"Avant de multiplier les adaptations, soutenir l'apprentissage de la lecture par un travail explicite de conscience phonologique (par exemple la méthode des Alphas).",src:'Ducos-Filippi'},
+      {txt:"Insister sur la syllabe comme unité de travail : c'est l'étape intermédiaire entre la lettre isolée et le mot entier.",src:'Ducos-Filippi'},
+      {txt:"Les méthodes gestuelles associant un geste à chaque son facilitent la mémorisation de la correspondance graphème-phonème.",src:'Ducos-Filippi'},
+      {txt:"Travailler la fluence avec des outils dédiés (par exemple Kalulu, ou un objectif fluence chronométré et bienveillant) plutôt que la seule lecture cursive.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🧩',title:'Comprendre les 3 types de dyslexie',items:[
+      {txt:"Dyslexie phonologique : difficulté à associer les sons aux lettres (voie d'assemblage), l'élève bute sur les mots nouveaux ou inconnus.",src:'Ducos-Filippi'},
+      {txt:"Dyslexie de surface : difficulté à reconnaître globalement les mots familiers (voie d'adressage), l'élève déchiffre lettre à lettre même des mots connus.",src:'Ducos-Filippi'},
+      {txt:"Dyslexie mixte : combinaison des deux profils, la plus fréquente et la plus sévère en pratique de classe.",src:'Ducos-Filippi'},
+      {txt:"Le modèle de lecture « à deux voies » (voie d'assemblage + voie d'adressage) explique pourquoi un même élève peut très bien lire certains mots et buter sur d'autres en apparence similaires.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'📋',title:'Dispositifs institutionnels',items:[
+      {txt:"Le PAP (Plan d'Accompagnement Personnalisé) ne nécessite pas de diagnostic médical formel ; il est décidé par l'équipe pédagogique sur la base des observations de classe.",src:'Ducos-Filippi'},
+      {txt:"Le PPS (Projet Personnalisé de Scolarisation), via la MDPH, concerne les élèves reconnus en situation de handicap et peut inclure une notification d'AESH.",src:'Ducos-Filippi'},
+      {txt:"Avant même un diagnostic, un PPRE (Programme Personnalisé de Réussite Éducative) peut être mis en place dès les premiers signes de difficulté.",src:'Ducos-Filippi'},
+      {txt:"Aux examens, les aménagements généraux (tiers-temps, secrétaire) se distinguent des aménagements spécifiques (ordinateur, sujets adaptés) — l'écart entre adaptations habituelles en classe et celles obtenues à l'examen doit être anticipé en amont.",src:'Ducos-Filippi'}
+    ]}
+  ],
+  francais:[
+    {icon:'📖',title:'Lecture et dictées',items:[
+      {txt:"Proposer des dictées à trous, à choix multiples, ou alléger la taille de la dictée.",src:'LFZ'},
+      {txt:"Diminuer la quantité et la taille des textes ou livres à lire ; proposer des livres en version audio.",src:'LFZ'},
+      {txt:"Donner des « fiches-méthodes » de relecture : d'abord lecture à voix haute/mi-voix pour vérifier le sens, puis la ponctuation, puis les majuscules.",src:'LFZ'},
+      {txt:"Travailler la fluence en classe quelques minutes par jour (lectures répétées, chronométrées avec bienveillance).",src:'Ducos-Filippi'},
+      {txt:"Éviter l'écriture manuscrite ou les polices qui l'imitent ; utiliser une police aidante, aérer le texte par unités de sens.",src:'Ducos-Filippi'},
+      {txt:"Faire sobre : limiter les éléments décoratifs ou les surcharges visuelles qui distraient de l'information utile.",src:'Ducos-Filippi'},
+      {txt:"Faciliter le repérage et la prise d'indices sur la page : numéros de paragraphes, puces, espacement clair entre les parties.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🧠',title:'Stratégies de compréhension de texte',items:[
+      {txt:"Avant la lecture : activer les connaissances préalables de l'élève sur le sujet, annoncer l'objectif de lecture.",src:'Ducos-Filippi'},
+      {txt:"Pendant la lecture : faire des pauses régulières pour vérifier la compréhension, encourager les images mentales.",src:'Ducos-Filippi'},
+      {txt:"Après la lecture : faire reformuler dans ses propres mots, relier à ce qui était attendu avant la lecture.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'✏️',title:'Productions écrites',items:[
+      {txt:"Donner du temps et des outils pour la planification avant l'écriture.",src:'Ducos-Filippi'},
+      {txt:"Enseigner le brouillon comme un outil à part entière, pas une perte de temps.",src:'Ducos-Filippi'},
+      {txt:"Alléger la tâche de révision orthographique et grammaticale (étapes séparées, une règle à la fois).",src:'Ducos-Filippi'},
+      {txt:"Prévoir des outils numériques facilitant la lecture (synthèse vocale, surlignage automatique, logiciels dédiés type Cartable Fantastique).",src:'Ducos-Filippi'}
+    ]}
+  ],
+  langues:[
+    {icon:'🌍',title:'Adaptations langues étrangères',items:[
+      {txt:"Préconiser un entretien avec l'élève et ses parents pour définir le choix des langues étudiées.",src:'LFZ'},
+      {txt:"Travailler principalement l'oral plutôt que l'écrit.",src:'LFZ'},
+      {txt:"Utiliser beaucoup de supports visuels : BD, films, affiches, vidéos, chansons.",src:'LFZ'},
+      {txt:"Proposer à l'élève de faire des enregistrements vocaux plutôt que des productions écrites.",src:'LFZ'}
+    ]}
+  ],
+  maths:[
+    {icon:'📐',title:'Maths, Physique, SVT',items:[
+      {txt:"Vérifier la lecture, la copie et l'utilisation des nombres pouvant s'inverser ou être complexes (6/9, 14/41, 95) ainsi que des signes (&gt;/&lt;).",src:'LFZ'},
+      {txt:"Accompagner systématiquement les consignes de schémas.",src:'LFZ'},
+      {txt:"Apprendre à l'élève à construire un schéma à partir de la consigne avant de chercher la solution.",src:'LFZ'},
+      {txt:"Autoriser la calculatrice pour éviter les erreurs de calcul mental qui ne sont pas le cœur du problème évalué.",src:'LFZ'}
+    ]}
+  ],
+  musique:[
+    {icon:'🎵',title:'Musique',items:[
+      {txt:"Colorer chaque note pour faciliter le repérage visuel.",src:'LFZ'},
+      {txt:"Augmenter l'espace entre les portées, mais pas entre les lignes de la portée elle-même.",src:'LFZ'},
+      {txt:"Éviter de faire copier les partitions ; fournir des partitions suffisamment lisibles et grandes.",src:'LFZ'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Réduire la quantité de texte des documents source ; surligner les informations essentielles à retenir.",src:'Principes généraux LFZ'},
+      {txt:"Privilégier les frises et cartes légendées en couleurs plutôt que de longs paragraphes à lire pour restituer une chronologie.",src:'Principes généraux LFZ'},
+      {txt:"Donner le polycopié du cours à l'avance plutôt que de faire prendre des notes en temps réel.",src:'Willig'},
+      {txt:"Privilégier les évaluations orales ou les QCM sur les repères chronologiques/spatiaux plutôt que la rédaction longue.",src:'Willig'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Donner les consignes de production à l'oral, en complément de l'écrit, et vérifier leur compréhension.",src:'LFZ'},
+      {txt:"Valoriser la créativité et l'intention plus que la qualité de la lecture des références écrites associées.",src:'Principes généraux LFZ'},
+      {txt:"Utiliser des pictogrammes pour illustrer les étapes d'une technique plutôt qu'un mode d'emploi entièrement textuel.",src:'Principes généraux Acad.'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Donner les règles du jeu à l'oral, démontrées physiquement, plutôt que sous forme de règlement écrit à lire seul.",src:'Principes généraux LFZ'},
+      {txt:"Pour les fiches de suivi de performance, privilégier des cases à cocher ou des pictogrammes plutôt que des phrases à rédiger.",src:'Principes généraux LFZ'},
+      {txt:"Évaluer principalement sur la performance physique observée plutôt que sur un compte-rendu écrit.",src:'Willig'}
+    ]}
+  ]
+},
+
+dysortho:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"Trouble de l'acquisition et de la maîtrise de l'orthographe : conversion phonème/graphème, segmentation des mots dans la phrase, orthographe lexicale et grammaticale, copie.",src:'LFZ'},
+      {txt:"Les productions écrites sont laborieuses : lenteur d'exécution, hésitations, pauvreté de la production.",src:'LFZ'},
+      {txt:"Ce trouble est souvent prédictif de l'apparition d'une dyslexie ultérieure ; trois fois plus de garçons que de filles en sont atteints.",src:'LFZ'},
+      {txt:"Troubles associés : difficultés en mémoire de travail, dyslexie, manque de confiance, lenteur et fatigabilité.",src:'LFZ'}
+    ]},
+    {icon:'✅',title:'Adaptations classe entière',items:[
+      {txt:"Documents en Arial 12, interligne 1.5, justifiés à gauche uniquement, paragraphes bien aérés, phrases courtes (éviter le manuscrit).",src:'LFZ'},
+      {txt:"Accepter des réponses mal orthographiées si le fond est correct ; ne pas pénaliser l'orthographe ailleurs que dans les dictées.",src:'LFZ'},
+      {txt:"Autoriser l'enregistrement des cours ou une prise de notes en carte mentale.",src:'LFZ'},
+      {txt:"Autoriser l'utilisation de l'ordinateur avec correcteur orthographique.",src:'LFZ'},
+      {txt:"Évaluer par QCM, textes à trous, schémas ou tableaux à compléter, phrases à relier/valider plutôt que par rédaction libre.",src:'LFZ'},
+      {txt:"Donner les polycopiés des cours et corrections, les mettre à disposition en ligne.",src:'LFZ'},
+      {txt:"Être patient face à la lenteur ; alléger le temps de travail plutôt que d'accorder du temps supplémentaire seul.",src:'LFZ'}
+    ]}
+  ],
+  francais:[
+    {icon:'✍️',title:'Dictées et relecture',items:[
+      {txt:"Proposer des dictées à trous, à choix multiples, ou alléger la taille de la dictée.",src:'LFZ'},
+      {txt:"Donner des fiches-méthodes de relecture en plusieurs passages successifs (sens, puis ponctuation, puis majuscules).",src:'LFZ'},
+      {txt:"Ne donner qu'un seul moyen mnémotechnique par règle (par exemple pour « est/et », choisir soit « était » soit « et puis », jamais les deux en même temps).",src:'LFZ'}
+    ]}
+  ],
+  langues:[
+    {icon:'🌍',title:'Langues vivantes',items:[
+      {txt:"Préconiser un entretien préalable avec l'élève et ses parents pour le choix des langues.",src:'LFZ'},
+      {txt:"Travailler principalement l'oral et valoriser la note d'oral plutôt que celle de l'écrit.",src:'LFZ'},
+      {txt:"Prononcer lentement et distinctement ; utiliser beaucoup de supports visuels.",src:'LFZ'}
+    ]}
+  ],
+  maths:[
+    {icon:'📐',title:'Maths, Physique, SVT',items:[
+      {txt:"Vérifier systématiquement la lecture, la copie et l'utilisation des nombres pouvant s'inverser (6/9, 14/41, 95) et des signes (&gt;/&lt;).",src:'LFZ'}
+    ]}
+  ],
+  musique:[
+    {icon:'🎵',title:'Musique',items:[
+      {txt:"Ne pas pénaliser l'orthographe du vocabulaire musical à l'écrit ; privilégier la reconnaissance orale des termes.",src:'Principes généraux LFZ'},
+      {txt:"Autoriser un lexique musical illustré et constamment accessible plutôt qu'à mémoriser par cœur en orthographe exacte.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Ne pas pénaliser l'orthographe des noms propres (lieux, personnages historiques) si le sens est compris et la réponse correcte sur le fond.",src:'LFZ'},
+      {txt:"Fournir une fiche de vocabulaire spécifique à chaque chapitre, avec l'orthographe correcte déjà écrite, à coller dans le cahier.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Évaluer la production plastique sans tenir compte de l'orthographe du commentaire ou du titre associé.",src:'LFZ'},
+      {txt:"Autoriser l'usage de l'ordinateur pour rédiger les analyses d'œuvres, avec correcteur orthographique actif.",src:'LFZ'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Privilégier les fiches de suivi à cocher plutôt qu'à rédiger pour le carnet d'entraînement ou de performance.",src:'Principes généraux LFZ'},
+      {txt:"Évaluer la pratique physique réelle, indépendamment des éventuelles fautes dans les écrits associés (règlement, bilan).",src:'Willig'}
+    ]}
+  ]
+},
+
+dysphasie:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"Altération du développement du langage oral : les capacités orales sont nettement inférieures au niveau attendu pour l'âge.",src:'LFZ'},
+      {txt:"Difficultés réceptives souvent invisibles : compréhension des tournures de phrases, des termes spatiaux/temporels, du vocabulaire mathématique.",src:'LFZ'},
+      {txt:"Difficultés expressives : problèmes phonologiques, vocabulaire restreint, erreurs de temps verbaux, phrases peu complexes.",src:'LFZ'},
+      {txt:"Un problème de langage oral est associé à un risque de dyslexie ultérieure dans 50 % des cas ; prévalence estimée à environ 2 % des enfants.",src:'LFZ'}
+    ]},
+    {icon:'✅',title:'Adaptations classe entière',items:[
+      {txt:"Stimuler la compréhension en jouant sur les intonations de la langue orale ; ralentir le débit verbal.",src:'LFZ'},
+      {txt:"Accompagner la parole de gestes, de pictogrammes ou la reproduire par écrit/dessin au tableau.",src:'LFZ'},
+      {txt:"Utiliser la redondance et la répétition.",src:'LFZ'},
+      {txt:"Ne pas faire parler l'élève devant la classe, sauf s'il le demande lui-même.",src:'LFZ'},
+      {txt:"Proposer d'abord des questions fermées plutôt qu'ouvertes.",src:'LFZ'},
+      {txt:"Laisser l'élève aller au bout de son propos sans l'interrompre pour ne pas perturber sa pensée.",src:'LFZ'},
+      {txt:"Reformuler correctement les erreurs sans obliger l'élève à répéter.",src:'LFZ'},
+      {txt:"Utiliser un maximum de supports visuels et de manipulations concrètes.",src:'LFZ'},
+      {txt:"Privilégier l'écrit si l'élève n'a pas de trouble du langage écrit associé.",src:'LFZ'}
+    ]}
+  ],
+  langues:[
+    {icon:'🌍',title:'Langues vivantes',items:[
+      {txt:"Entretien préalable avec l'élève et ses parents pour le choix des langues.",src:'LFZ'},
+      {txt:"Travailler principalement l'écrit (à l'inverse de la dyslexie) ; prononcer lentement et distinctement.",src:'LFZ'},
+      {txt:"Valoriser la note d'écrit plus que celle d'oral.",src:'LFZ'}
+    ]}
+  ],
+  francais:[
+    {icon:'📖',title:'Français',items:[
+      {txt:"Proposer des dictées à trous ou à choix multiples.",src:'LFZ'},
+      {txt:"Un seul moyen mnémotechnique par règle, jamais deux en parallèle.",src:'LFZ'},
+      {txt:"Valoriser la créativité des rédactions plus que la forme.",src:'LFZ'},
+      {txt:"En poésie/théâtre, ne demander d'apprendre par cœur qu'un passage court, et ne pas faire réciter devant les autres.",src:'LFZ'},
+      {txt:"Ne pas pénaliser l'inversion des syllabes ; ne jamais interrompre l'élève pendant sa récitation.",src:'LFZ'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Favoriser l'expression des émotions par des thèmes libres : l'incapacité à s'exprimer par les mots peut générer frustration voire violence face à l'incompréhension des autres. L'expression artistique peut être une vraie soupape.",src:'LFZ'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Exercer la respiration et la relaxation pour accompagner les tensions liées aux difficultés de communication.",src:'LFZ'}
+    ]}
+  ],
+  maths:[
+    {icon:'📐',title:'Maths, Physique, SVT',items:[
+      {txt:"Le vocabulaire mathématique abstrait (« de », « dont », « parmi », termes spatiaux) peut être mal compris même si le calcul est maîtrisé : reformuler systématiquement avec des mots simples.",src:'LFZ'},
+      {txt:"Accompagner chaque consigne d'un exemple concret ou d'un schéma plutôt que de l'énoncé verbal seul.",src:'LFZ'},
+      {txt:"Privilégier les questions fermées (vrai/faux, choix entre deux réponses) pour vérifier la compréhension avant de lancer un exercice ouvert.",src:'LFZ'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Les repères temporels et spatiaux (avant/après, nord/sud) sont une difficulté typique : les associer systématiquement à un support visuel (frise, carte) plutôt qu'à une explication uniquement orale.",src:'LFZ'},
+      {txt:"Privilégier l'écrit pour les évaluations de connaissances si l'élève n'a pas de trouble du langage écrit associé.",src:'LFZ'}
+    ]}
+  ],
+  musique:[
+    {icon:'🎵',title:'Musique',items:[
+      {txt:"Accompagner systématiquement le vocabulaire musical (terme italien, nom d'instrument) de son équivalent imagé ou sonore.",src:'Principes généraux LFZ'},
+      {txt:"Ne pas faire chanter ou parler seul devant la classe sans que l'élève l'ait demandé.",src:'LFZ'}
+    ]}
+  ]
+},
+
+dyspraxie:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"Prévalence évaluée à 5-7 % des enfants de 5 à 11 ans ; les garçons sont 3 à 5 fois plus touchés que les filles.",src:'LFZ'},
+      {txt:"Le trouble recouvre des difficultés disparates : repérage dans l'espace, coordination, automatisation des gestes et procédures, maladresse au quotidien. Tous les dyspraxiques n'ont pas de difficultés dans tous ces domaines.",src:'LFZ'},
+      {txt:"Troubles associés : problèmes oculomoteurs, déficit attentionnel, manque de confiance en soi, dysgraphie, lenteur et fatigabilité.",src:'LFZ'},
+      {txt:"Le sens du nombre est perturbé, mais pas la compréhension des concepts mathématiques eux-mêmes.",src:'LFZ'}
+    ]},
+    {icon:'✅',title:'Adaptations classe entière',items:[
+      {txt:"Placer l'élève face au tableau, non loin de l'enseignant.",src:'LFZ'},
+      {txt:"Autoriser le matériel adapté et l'ordinateur pour écrire.",src:'LFZ'},
+      {txt:"Aider l'élève à planifier et organiser sa stratégie pour parvenir à la tâche demandée.",src:'LFZ'},
+      {txt:"Donner plus de poids aux évaluations orales.",src:'LFZ'},
+      {txt:"Expliquer verbalement tous les supports visuels (tableau, schéma, graphique).",src:'LFZ'},
+      {txt:"Éviter les exercices à flèches ou par regroupements visuels.",src:'LFZ'},
+      {txt:"Structurer les documents toujours de la même manière avec des repères visuels constants (logos, police).",src:'LFZ'},
+      {txt:"Code couleur si l'élève confond gauche/droite : vert = côté gauche (où l'on commence à écrire), rouge = côté droit (où l'on arrête). Utiliser le même code pour le début/fin de cahier et l'orientation des copies.",src:'LFZ'}
+    ]}
+  ],
+  maths:[
+    {icon:'📐',title:'Maths, Physique, SVT',items:[
+      {txt:"Autoriser la calculatrice pour éviter les erreurs dues à un mauvais alignement des opérations posées.",src:'LFZ'},
+      {txt:"Valoriser le raisonnement dans la notation plus que le résultat seul (sensible aux inversions de chiffres/signes).",src:'LFZ'},
+      {txt:"Autoriser l'ordinateur pour la géométrie, avec des logiciels adaptés que l'enfant maîtrise.",src:'LFZ'},
+      {txt:"Insister sur l'apprentissage du vocabulaire spatial.",src:'LFZ'},
+      {txt:"Privilégier les propriétés des figures et les définitions plutôt que la reproduction ou le tracé.",src:'LFZ'},
+      {txt:"Décomposer verbalement, étape par étape, la réalisation des schémas ou tracés en géométrie.",src:'LFZ'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Adapter le barème pour valoriser les écrits plus que les cartes ou les frises chronologiques.",src:'LFZ'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Travailler le schéma corporel et la latéralité ; travailler en miroir face à l'élève.",src:'LFZ'},
+      {txt:"Expliquer, montrer puis faire apprendre chaque mouvement progressivement.",src:'LFZ'},
+      {txt:"Favoriser la progression personnelle plutôt que la compétition directe.",src:'LFZ'},
+      {txt:"Proposer un rôle d'arbitre dans les sports d'équipe/raquette où l'élève est en difficulté.",src:'LFZ'},
+      {txt:"Éviter que l'élève soit toujours choisi en dernier dans les équipes (préserver l'estime de soi).",src:'LFZ'},
+      {txt:"Permettre l'utilisation d'outils adaptés (raquettes à gros manche, par exemple).",src:'LFZ'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Permettre l'utilisation d'outils adaptés (gros manches) et l'apprentissage de logiciels de création (type Paint, Photoshop).",src:'LFZ'},
+      {txt:"Valoriser l'idée plus que la réalisation technique.",src:'LFZ'}
+    ]}
+  ],
+  musique:[
+    {icon:'🎵',title:'Musique',items:[
+      {txt:"Colorer chaque note ; augmenter l'espace entre les portées (pas entre les lignes de la portée).",src:'LFZ'},
+      {txt:"Éviter la copie des partitions ; fournir des partitions lisibles et suffisamment grandes.",src:'LFZ'}
+    ]}
+  ],
+  francais:[
+    {icon:'📖',title:'Français',items:[
+      {txt:"Autoriser l'ordinateur pour toute production écrite longue (rédaction, exposé écrit) plutôt que le stylo.",src:'LFZ'},
+      {txt:"Donner plus de poids aux évaluations orales de lecture et de compréhension qu'à la copie ou à la rédaction manuscrite.",src:'LFZ'},
+      {txt:"Pour les exercices de mise en page (poésie, tableau de conjugaison), fournir un modèle déjà structuré à compléter plutôt qu'à reproduire entièrement.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  langues:[
+    {icon:'🌍',title:'Langues vivantes',items:[
+      {txt:"Privilégier l'oral, moins coûteux en gestion spatiale et motrice que l'écriture manuscrite en langue étrangère.",src:'Principes généraux LFZ'},
+      {txt:"Autoriser le clavier pour les productions écrites en langue étrangère, avec correcteur désactivé pour ne pas fausser l'évaluation linguistique.",src:'Principes généraux LFZ'}
+    ]}
+  ]
+},
+
+dysgraphie:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"Absence d'automatisme du geste graphique : l'enfant n'arrive pas à organiser et coordonner son écriture, ce qui la rend difficilement lisible. L'écrit, invention récente de l'humanité, ne vient pas naturellement.",src:'LFZ'},
+      {txt:"Troubles associés : dysorthographie, dyspraxie, problèmes oculomoteurs, manque de confiance, lenteur et fatigabilité.",src:'LFZ'},
+      {txt:"La prévalence fluctue selon les études entre 5 et 25 % de la population générale ; le trouble persiste à l'âge adulte dans 50 % des cas.",src:'LFZ'},
+      {txt:"Le confort d'écriture passe avant tout : remédier le geste, le faciliter avec des outils, ou s'en passer via l'ordinateur — selon ce qui convient le mieux à l'élève.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'✅',title:'Adaptations classe entière',items:[
+      {txt:"Autoriser le matériel adapté (compas, règle, stylos ergonomiques) et l'ordinateur pour écrire.",src:'LFZ'},
+      {txt:"Privilégier les évaluations orales.",src:'LFZ'},
+      {txt:"Être patient face à la lenteur ; expliquer verbalement tous les supports visuels.",src:'LFZ'},
+      {txt:"Éviter les exercices à flèches ou par regroupements.",src:'LFZ'},
+      {txt:"Des supports adaptés existent pour faciliter l'écriture et le confort (réglettes, surfaces inclinées, stylos lestés).",src:'Ducos-Filippi'}
+    ]}
+  ],
+  maths:[
+    {icon:'📐',title:'Maths, Physique, SVT',items:[
+      {txt:"Autoriser la calculatrice pour éviter les erreurs dues au mauvais alignement des opérations.",src:'LFZ'},
+      {txt:"Valoriser le raisonnement dans la notation plus que le résultat final.",src:'LFZ'},
+      {txt:"Autoriser l'ordinateur pour la géométrie avec des logiciels adaptés et maîtrisés.",src:'LFZ'},
+      {txt:"Insister sur le vocabulaire spatial ; privilégier les propriétés et définitions des figures plutôt que leur tracé.",src:'LFZ'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Permettre des outils adaptés (gros manches) et l'apprentissage de logiciels de création.",src:'LFZ'},
+      {txt:"Valoriser l'idée plus que la réalisation.",src:'LFZ'}
+    ]}
+  ],
+  musique:[
+    {icon:'🎵',title:'Musique',items:[
+      {txt:"Colorer chaque note ; augmenter l'espace entre les portées (pas entre les lignes).",src:'LFZ'},
+      {txt:"Éviter la copie des partitions ; fournir des partitions lisibles et grandes.",src:'LFZ'}
+    ]}
+  ],
+  francais:[
+    {icon:'📖',title:'Français',items:[
+      {txt:"Autoriser systématiquement l'ordinateur pour les rédactions et les copies de texte longues.",src:'LFZ'},
+      {txt:"Réduire la quantité à copier : fournir le support imprimé plutôt que de faire recopier un texte ou une poésie.",src:'Willig'},
+      {txt:"Privilégier l'évaluation orale de la lecture et de la compréhension plutôt que la copie manuscrite notée.",src:'LFZ'}
+    ]}
+  ],
+  langues:[
+    {icon:'🌍',title:'Langues vivantes',items:[
+      {txt:"Autoriser le clavier pour toute production écrite en langue étrangère.",src:'Principes généraux LFZ'},
+      {txt:"Valoriser la note d'oral, moins coûteuse pour l'élève dysgraphique que la production écrite manuscrite.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Fournir les cartes et frises déjà tracées à compléter par collage de gommettes ou par traitement de texte plutôt qu'à dessiner à la main.",src:'Principes généraux LFZ'},
+      {txt:"Adapter le barème pour valoriser le contenu plus que la qualité graphique des productions cartographiques.",src:'LFZ'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Privilégier des fiches de suivi à cocher plutôt qu'à rédiger pour le carnet d'entraînement.",src:'Principes généraux LFZ'},
+      {txt:"Évaluer la pratique physique réelle, indépendamment de la qualité graphique des écrits associés.",src:'Willig'}
+    ]}
+  ]
+},
+
+tfe:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"Le système exécutif sous-tend la planification, la supervision et la gestion de la pensée et des conduites. Un dysfonctionnement entraîne : excès ou défaut d'inhibition, troubles de stratégie, difficultés de planification, flexibilité mentale pauvre, problèmes de mémoire de travail.",src:'LFZ'},
+      {txt:"Ne pas confondre immaturité et dysfonctionnement réel du cortex frontal.",src:'LFZ'},
+      {txt:"5 à 10 % des élèves en âge de scolarité souffrent d'un trouble spécifique des apprentissages.",src:'LFZ'}
+    ]},
+    {icon:'✅',title:'Adaptations classe entière',items:[
+      {txt:"Placer l'élève face au tableau, seul ou avec un voisin calme.",src:'LFZ'},
+      {txt:"Mettre en avant les informations à retenir (surligner, cadres, logos).",src:'LFZ'},
+      {txt:"Annoncer le plan du cours et y revenir régulièrement.",src:'LFZ'},
+      {txt:"Formuler des consignes courtes ; diviser les consignes complexes en sous-étapes.",src:'LFZ'},
+      {txt:"Entraîner l'élève à repérer les procédures à appliquer selon le type de situation.",src:'LFZ'},
+      {txt:"Faire verbaliser le raisonnement pour repérer et corriger les erreurs.",src:'LFZ'},
+      {txt:"Éviter les recto-versos.",src:'LFZ'},
+      {txt:"Aller voir régulièrement l'élève pendant un exercice/une évaluation pour s'assurer de sa concentration.",src:'LFZ'},
+      {txt:"Privilégier QCM, tableaux, textes ou schémas à compléter.",src:'LFZ'},
+      {txt:"Apprendre à l'élève à créer des fiches-mémo et l'autoriser à les utiliser tant que la notion n'est pas acquise.",src:'LFZ'},
+      {txt:"Avant une évaluation, faire écrire sur un brouillon les notions clés, définitions, vocabulaire important — et rappeler de s'y référer pendant l'épreuve.",src:'LFZ'}
+    ]},
+    {icon:'🧠',title:'Mémoire et organisation',items:[
+      {txt:"Répétitions espacées plutôt que bachotage massé.",src:'Ducos-Filippi'},
+      {txt:"Indices de récupération en mémoire (mots-clés, images, couleurs associées à une notion).",src:'Ducos-Filippi'},
+      {txt:"Soutenir la planification avec un matériel dédié (agenda visuel, code couleur par matière) et une gestion explicite du temps.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🎯',title:'Attention et impulsivité',items:[
+      {txt:"Poser un regard juste sur l'élève : ses difficultés exécutives ne relèvent ni de la paresse ni d'un choix.",src:'Ducos-Filippi'},
+      {txt:"Travailler l'attention avec des outils de remédiation explicite (par exemple le programme ATOLE, qui apprend à l'élève à reconnaître ses propres états attentionnels).",src:'Ducos-Filippi'},
+      {txt:"Pour lutter contre l'impulsivité : renforcement positif systématique des comportements adaptés.",src:'Ducos-Filippi'},
+      {txt:"La méthode du « stop and go » : un signal convenu à l'avance permet à l'élève de marquer une pause avant d'agir ou de répondre.",src:'Ducos-Filippi'},
+      {txt:"Pour limiter l'agitation : prévoir des temps de mouvement autorisés et cadrés plutôt que de l'interdire totalement.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🗂️',title:'Organisation et planification',items:[
+      {txt:"Le matériel doit être pensé pour l'élève : un système simple et constant (mêmes codes couleur, mêmes emplacements) réduit la charge cognitive liée au rangement.",src:'Ducos-Filippi'},
+      {txt:"La gestion du temps doit être rendue visible et concrète : minuteur, frise du temps de la séance, étapes numérotées.",src:'Ducos-Filippi'},
+      {txt:"Soutenir activement la planification des tâches longues (devoirs maison, exposés) en les découpant avec l'élève en sous-étapes datées.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🤝',title:'Relations sociales et transgressions',items:[
+      {txt:"Travailler une communication utile et claire, par exemple via la méthode du « message clair » en plusieurs étapes explicites pour exprimer un désaccord sans conflit.",src:'Ducos-Filippi'},
+      {txt:"L'estime de soi se construit aussi par les relations sociales : veiller à ce que l'élève ne soit pas isolé ou stigmatisé par ses pairs à cause de ses difficultés.",src:'Ducos-Filippi'},
+      {txt:"En cas de transgression des règles, poser le cadre avec l'élève et sa famille plutôt que de sanctionner isolément.",src:'Ducos-Filippi'},
+      {txt:"Privilégier des réparations plutôt que des punitions : l'élève répare concrètement les conséquences de son acte plutôt que de subir une sanction déconnectée.",src:'Ducos-Filippi'}
+    ]}
+  ],
+  francais:[
+    {icon:'📖',title:'Français',items:[
+      {txt:"Écrire des fiches-méthodes pour apprendre à organiser sa pensée et à faire des plans.",src:'LFZ'}
+    ]}
+  ],
+  maths:[
+    {icon:'📐',title:'Maths, Physique, Chimie',items:[
+      {txt:"Autoriser la calculatrice pour limiter les erreurs de calcul mental.",src:'LFZ'},
+      {txt:"Valoriser le raisonnement plus que le résultat final.",src:'LFZ'},
+      {txt:"Accompagner les consignes de schémas ; apprendre à construire un schéma à partir de la consigne avant de chercher la solution.",src:'LFZ'}
+    ]}
+  ],
+  musique:[
+    {icon:'🎵',title:'Musique',items:[
+      {txt:"Colorer chaque note ; augmenter l'espace entre les portées (pas entre les lignes).",src:'LFZ'},
+      {txt:"Éviter la copie des partitions ; fournir des partitions lisibles et grandes.",src:'LFZ'}
+    ]}
+  ],
+  langues:[
+    {icon:'🌍',title:'Langues vivantes',items:[
+      {txt:"Annoncer clairement le plan de la séance en langue étrangère, avec un retour visuel régulier (affichage des étapes).",src:'Principes généraux LFZ'},
+      {txt:"Diviser les activités langagières en sous-étapes courtes plutôt qu'une longue séquence continue.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Découper l'étude d'un document complexe en sous-questions guidées plutôt qu'une consigne globale ouverte.",src:'Principes généraux LFZ'},
+      {txt:"Fournir une fiche-mémo des repères chronologiques/spatiaux essentiels, utilisable pendant les exercices.",src:'LFZ'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Décomposer un projet de production en étapes clairement annoncées et affichées, avec retour régulier sur l'avancement.",src:'Principes généraux LFZ'},
+      {txt:"Aller voir régulièrement l'élève pendant le travail en autonomie pour vérifier qu'il reste engagé dans la tâche.",src:'LFZ'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Annoncer clairement les règles et le déroulé de la séance ; revenir régulièrement dessus pendant l'activité.",src:'LFZ'},
+      {txt:"Limiter les consignes données en une seule fois ; les redonner progressivement au fil de l'activité.",src:'Principes généraux LFZ'}
+    ]}
+  ]
+},
+
+tdah:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"Difficultés à se concentrer, être attentif, mener à terme des tâches simples, maintenir l'attention durablement (grande distractibilité).",src:'LFZ'},
+      {txt:"L'impulsivité et l'agitation peuvent perturber significativement le fonctionnement social, familial et académique.",src:'LFZ'},
+      {txt:"Il n'existe aucun lien entre le trouble de l'attention et l'intelligence.",src:'LFZ'},
+      {txt:"Les enfants TDA/H ont trois fois plus de risques d'être en échec scolaire ; le trouble toucherait 3 à 5 % des enfants d'une classe d'âge.",src:'LFZ'},
+      {txt:"Troubles associés : trouble de la mémoire de travail, manque de confiance en soi, trouble des fonctions exécutives.",src:'LFZ'}
+    ]},
+    {icon:'✅',title:'Adaptations classe entière',items:[
+      {txt:"Placer l'élève face au tableau, proche du bureau de l'enseignant, avec un voisin calme ou seul.",src:'LFZ'},
+      {txt:"Limiter les distractions visuelles autour de l'élève.",src:'LFZ'},
+      {txt:"Lui permettre de faire de petites pauses, de bouger sans déranger ; lui confier des rôles et responsabilités (distribuer le matériel...).",src:'LFZ'},
+      {txt:"Établir des routines et un code de conduite simple et clair.",src:'LFZ'},
+      {txt:"Mettre en avant les informations à retenir ; annoncer le plan du cours et y revenir régulièrement.",src:'LFZ'},
+      {txt:"Formuler des consignes courtes, divisées en sous-étapes.",src:'LFZ'},
+      {txt:"Éviter les recto-versos ; aller voir régulièrement l'élève pour vérifier sa concentration.",src:'LFZ'},
+      {txt:"Privilégier QCM, tableaux, textes ou schémas à compléter.",src:'LFZ'}
+    ]},
+    {icon:'🎯',title:'Gestion du comportement',items:[
+      {txt:"Renforcement positif systématique des efforts, pas seulement des résultats.",src:'Ducos-Filippi'},
+      {txt:"Méthode du « stop and go » pour réguler l'impulsivité : un signal convenu pour marquer une pause avant d'agir.",src:'Ducos-Filippi'},
+      {txt:"Prévoir des activités motrices de décharge pour limiter l'agitation, sans stigmatiser.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🧬',title:'Comprendre le TDAH en profondeur',items:[
+      {txt:"Le TDAH est lié au fonctionnement des fonctions exécutives : le lien entre les deux est direct et documenté, ce qui explique la fréquente cooccurrence des deux profils en classe.",src:'Ducos-Filippi'},
+      {txt:"Il existe différents types de TDAH : à prédominance inattentive, à prédominance hyperactive-impulsive, ou de type mixte/combiné — les manifestations en classe varient fortement selon le type.",src:'Ducos-Filippi'},
+      {txt:"L'origine du TDAH et sa prise en charge médicale relèvent d'une évaluation pluridisciplinaire ; un traitement médicamenteux peut être prescrit en complément des aménagements pédagogiques, jamais à leur place.",src:'Ducos-Filippi'},
+      {txt:"Au-delà des difficultés attentionnelles, les élèves avec TSLA et TDAH présentent souvent des difficultés conatives (motivation, persévérance) et psychosociales qu'il faut prendre en compte autant que les difficultés cognitives.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🔎',title:'Repérer pour mieux agir',items:[
+      {txt:"Premier réflexe : identifier les signes d'alerte de façon factuelle et datée (situations précises, fréquence) plutôt que sur une impression globale.",src:'Ducos-Filippi'},
+      {txt:"Deuxième étape : engager une discussion avec la famille pour croiser les observations entre la maison et l'école.",src:'Ducos-Filippi'},
+      {txt:"Troisième étape : formaliser ces observations à l'aide d'une échelle d'observables, qui pourra ensuite appuyer une éventuelle orientation vers un diagnostic médical.",src:'Ducos-Filippi'},
+      {txt:"Le repérage est une affaire d'équipe : enseignant, vie scolaire, parents et professionnels de santé doivent partager leurs observations.",src:'Ducos-Filippi'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Proposer des activités qui défoulent.",src:'LFZ'},
+      {txt:"Exiger le respect des règles du jeu : en cas de non-respect, proposer une activité individuelle plutôt qu'une exclusion punitive.",src:'LFZ'},
+      {txt:"Proposer des activités de relaxation et de respiration.",src:'LFZ'}
+    ]}
+  ],
+  francais:[
+    {icon:'📖',title:'Français',items:[
+      {txt:"Fractionner la lecture de textes longs en passages courts avec un objectif clair à chaque étape.",src:'Principes généraux LFZ'},
+      {txt:"Donner des consignes de rédaction très structurées (plan en 3 points donné à l'avance) pour canaliser l'attention.",src:'Principes généraux Ducos-Filippi'},
+      {txt:"Valoriser les moments où l'élève reste concentré, même brièvement, plutôt que de ne relever que les écarts.",src:'Ducos-Filippi'}
+    ]}
+  ],
+  langues:[
+    {icon:'🌍',title:'Langues vivantes',items:[
+      {txt:"Alterner les supports (audio, visuel, jeu de rôle) pour maintenir l'attention sur la durée d'une séance de langue.",src:'Principes généraux LFZ'},
+      {txt:"Donner des activités courtes et variées plutôt qu'un seul exercice long en langue étrangère.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  maths:[
+    {icon:'📐',title:'Maths, Physique, SVT',items:[
+      {txt:"Découper les exercices longs en plusieurs sous-questions visibles séparément, pour maintenir l'attention étape par étape.",src:'LFZ'},
+      {txt:"Aller voir régulièrement l'élève pendant un exercice pour vérifier sa concentration et le recentrer si besoin.",src:'LFZ'},
+      {txt:"Autoriser la calculatrice pour limiter les erreurs liées à un relâchement ponctuel de l'attention en calcul mental.",src:'LFZ'}
+    ]}
+  ],
+  musique:[
+    {icon:'🎵',title:'Musique',items:[
+      {txt:"Proposer des activités rythmiques courtes et actives plutôt que de longues phases d'écoute passive.",src:'Principes généraux LFZ'},
+      {txt:"Structurer la séance en étapes courtes annoncées à l'avance.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Limiter les distractions visuelles sur le poste de travail de l'élève (matériel non utilisé rangé).",src:'LFZ'},
+      {txt:"Confier des responsabilités concrètes (distribution du matériel) pour canaliser le besoin de mouvement.",src:'LFZ'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Annoncer le plan de la séquence et y revenir régulièrement pour resituer l'élève dans la progression.",src:'LFZ'},
+      {txt:"Privilégier les supports visuels structurés (frise, carte légendée) plutôt que de longs textes continus.",src:'Principes généraux LFZ'}
+    ]}
+  ]
+},
+
+dyscalculie:{
+  general:[
+    {icon:'🔍',title:'Comprendre',items:[
+      {txt:"Trouble du langage écrit portant spécifiquement sur les chiffres et le calcul : difficultés à estimer des quantités, donner du sens au nombre, se repérer dans l'espace (calcul posé).",src:'LFZ'},
+      {txt:"Le calcul mental active des aires cérébrales impliquées dans l'attention spatiale.",src:'LFZ'},
+      {txt:"Fréquemment associée à des troubles de la coordination motrice ou de l'attention.",src:'LFZ'},
+      {txt:"Trouble associé principal : manque de confiance en soi.",src:'LFZ'}
+    ]},
+    {icon:'🧮',title:'Approche pédagogique générale',items:[
+      {txt:"Toujours commencer par le concret et la manipulation avant de passer à l'abstrait.",src:'Ducos-Filippi'},
+      {txt:"Passer progressivement d'une représentation horizontale à une représentation verticale des opérations.",src:'Ducos-Filippi'},
+      {txt:"Travailler la « chasse à l'anxiété » : zone proximale de développement, ludification, laisser du temps, évaluations dédramatisées.",src:'Ducos-Filippi'},
+      {txt:"Ne pas dévaloriser l'utilisation des doigts pour compter.",src:'LFZ'}
+    ]},
+    {icon:'💡',title:'Aider à conceptualiser',items:[
+      {txt:"Construire les concepts abstraits progressivement avec l'élève, en partant d'exemples concrets multiples avant de formuler la règle générale.",src:'Ducos-Filippi'},
+      {txt:"Une démarche explicite de construction de concept aide à fixer durablement la notion plutôt que de la mémoriser par cœur sans la comprendre.",src:'Ducos-Filippi'}
+    ]}
+  ],
+  maths:[
+    {icon:'✅',title:'Adaptations en mathématiques',items:[
+      {txt:"Vérifier la compréhension et la copie des nombres (6/9, 14/41, 70/90) et des signes (&gt;/&lt;).",src:'LFZ'},
+      {txt:"Accompagner systématiquement les consignes de schémas.",src:'LFZ'},
+      {txt:"Valoriser le raisonnement dans la notation plus que le résultat, qui est sensible aux inversions de chiffres et de signes.",src:'LFZ'},
+      {txt:"Diviser les consignes complexes en sous-étapes pour faciliter le raisonnement.",src:'LFZ'},
+      {txt:"Approfondir l'apprentissage des procédures « par cœur » et entraîner l'élève à repérer la procédure adaptée à chaque situation.",src:'LFZ'},
+      {txt:"Travailler sur le concret : manipulations, expériences, observations.",src:'LFZ'},
+      {txt:"Faire verbaliser la procédure de résolution à l'élève pour repérer et corriger les erreurs.",src:'LFZ'},
+      {txt:"Permettre d'avoir en permanence une fiche des tables de multiplication/addition et le tableau des conversions.",src:'LFZ'},
+      {txt:"Permettre l'utilisation d'une calculatrice.",src:'LFZ'}
+    ]},
+    {icon:'🔢',title:'Lire et écrire les nombres',items:[
+      {txt:"Aider spécifiquement à lire les nombres : entraîner la lecture des grands nombres en les décomposant par tranches (milliers, centaines...) plutôt que chiffre par chiffre.",src:'Ducos-Filippi'},
+      {txt:"Aider à écrire les nombres : proposer des repères visuels stables (tableaux de numération) à disposition en permanence, sans avoir à les redemander.",src:'Ducos-Filippi'},
+      {txt:"Aider à comprendre le sens du nombre avant toute opération : quantité représentée, comparaison, ordre de grandeur.",src:'Ducos-Filippi'},
+      {txt:"Matérialiser le dénombrement avec du matériel concret (jetons, réglettes, doigts) avant toute abstraction symbolique.",src:'Ducos-Filippi'},
+      {txt:"Soulager la mémoire de travail pendant la résolution de problèmes : aide-mémoire, schémas construits par l'élève lui-même.",src:'Ducos-Filippi'}
+    ]},
+    {icon:'🧩',title:'Résoudre des problèmes',items:[
+      {txt:"La lecture reste la première difficulté en résolution de problèmes : un élève dyscalculique peut échouer parce qu'il n'a pas compris l'énoncé, pas parce qu'il ne sait pas calculer.",src:'Ducos-Filippi'},
+      {txt:"Travailler spécifiquement la compréhension des consignes mathématiques, qui ont souvent un vocabulaire technique propre (de, dont, parmi, soustraire...).",src:'Ducos-Filippi'},
+      {txt:"Soulager la mémoire de travail pendant la résolution : autoriser de garder l'énoncé sous les yeux, de surligner les données utiles, de noter les étapes au fur et à mesure.",src:'Ducos-Filippi'},
+      {txt:"Proposer un protocole de résolution de problème stable et réutilisable d'un exercice à l'autre (identifier la question, repérer les données, choisir l'opération, vérifier).",src:'Ducos-Filippi'}
+    ]}
+  ],
+  hg:[
+    {icon:'🗺️',title:'Histoire-Géographie',items:[
+      {txt:"Vérifier la lecture des dates et des échelles cartographiques, sources fréquentes d'inversions de chiffres.",src:'Principes généraux LFZ'},
+      {txt:"Fournir une frise chronologique déjà construite à compléter, plutôt qu'à graduer soi-même.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  arts:[
+    {icon:'🎨',title:'Arts plastiques',items:[
+      {txt:"Pour les exercices de proportions ou de mesures (perspective, échelle), proposer des gabarits préétablis plutôt qu'un calcul à effectuer seul.",src:'Principes généraux LFZ'}
+    ]}
+  ],
+  eps:[
+    {icon:'🏃',title:'EPS',items:[
+      {txt:"Autoriser un support externe (chronomètre, fiche de score) plutôt que de demander à l'élève de comptabiliser mentalement scores ou temps.",src:'Principes généraux LFZ'}
+    ]}
+  ]
+}
+
+};
+
+// Méthode Golliet/Peneveyre — multi-sensorielle, surtout pertinente en langues mais utile partout
+const GOLLIET_GENERAL = [
+  {icon:'🎨',title:'Méthode multi-sensorielle (Golliet)',items:[
+    {txt:"Trois canaux d'entrée à combiner : visuel (images, couleurs, schémas), auditif (rythme, sons, silences), kinesthésique (gestes, manipulation, déplacements).",src:'Golliet'},
+    {txt:"Toujours laisser un silence après la perception d'une information : c'est le temps nécessaire à l'évocation mentale.",src:'Golliet'},
+    {txt:"« Photo du mot » : regarder, mémoriser, puis écrire de mémoire — ne jamais faire copier un mot plusieurs fois, cela n'aide pas à mémoriser.",src:'Golliet'},
+    {txt:"Épeler à voix haute avant d'écrire un mot difficile.",src:'Golliet'},
+    {txt:"Construire avec l'élève des mnémotechniques visuelles ou narratives personnalisées.",src:'Golliet'},
+    {txt:"« Trop d'informations tue l'information » : toujours simplifier au maximum.",src:'Golliet'},
+    {txt:"Demander « Que dois-tu faire ? » plutôt que « Tu as compris ? » pour vérifier la compréhension réelle de la consigne.",src:'Golliet'}
+  ]},
+  {icon:'🗣️',title:'Approche orale (Peneveyre)',items:[
+    {txt:"Passer par l'oral avant l'écrit, ou faire coïncider strictement les deux plutôt que les dissocier.",src:'Peneveyre'},
+    {txt:"Proposer des règles stables et des repères fiables, sans exception non expliquée.",src:'Peneveyre'},
+    {txt:"L'apprentissage de l'alphabet phonétique (API) permet de lever les ambiguïtés entre l'oral et l'écrit.",src:'Peneveyre'},
+    {txt:"« Fleur phonologique » : représenter visuellement les différentes graphies possibles pour un même son.",src:'Peneveyre'}
+  ]}
+];
+
+// ─── PRINCIPES UNIVERSELS (écran Fiches) ───────────────────────
+const FICHES_UNIVERSELS = [
+  {icon:'⚡',title:'5 principes clés (LFZ Zurich)',color:'#FEF3C7',tcolor:'#92400E',items:[
+    {txt:'<strong>Évolutivité</strong> — chaque profil est unique, les difficultés évoluent dans le temps.',src:'LFZ'},
+    {txt:'<strong>Encouragement</strong> — s\'appuyer sur les points forts et les réussites, même modestes.',src:'LFZ'},
+    {txt:'<strong>Acceptation</strong> — expliquer les adaptations à toute la classe : ce sont des nécessités, pas des avantages.',src:'LFZ'},
+    {txt:'<strong>Différence</strong> — accepter la grande fatigabilité de l\'élève ; il fait des efforts même invisibles.',src:'LFZ'},
+    {txt:'<strong>Coordination</strong> — enseignant, famille et thérapeutes doivent collaborer régulièrement.',src:'LFZ'}
+  ]},
+  {icon:'📄',title:'Présentation universelle des supports',color:'#EEEDFE',tcolor:'#3C3489',items:[
+    {txt:'Police sans sérif (Arial, Comic Sans MS, OpenDyslexic), taille 12-16, interligne 1,5 minimum.',src:'Willig + LFZ'},
+    {txt:'Texte aligné à gauche uniquement — jamais justifié.',src:'LFZ'},
+    {txt:'Paragraphes aérés, phrases courtes, mots-clés mis en évidence (gras, cadres, couleur).',src:'LFZ'},
+    {txt:'Donner les cours en polycopiés, si possible avant la séance.',src:'Willig'}
+  ]},
+  {icon:'🎨',title:'Multi-sensoriel (Golliet)',color:'#E1F5EE',tcolor:'#085041',items:[
+    {txt:'<strong>Visuel</strong> : images, couleurs, schémas heuristiques.',src:'Golliet'},
+    {txt:'<strong>Auditif</strong> : rythme, enregistrements, silences entre les écoutes.',src:'Golliet'},
+    {txt:'<strong>Kinesthésique</strong> : manipuler, mimer, gestes, déplacements.',src:'Golliet'},
+    {txt:'Toujours laisser un silence après la perception pour l\'évocation mentale.',src:'Golliet'}
+  ]},
+  {icon:'🧠',title:'Mémorisation',color:'#FAEEDA',tcolor:'#633806',items:[
+    {txt:'« Photo du mot » : regarder, mémoriser, écrire de mémoire — jamais de copie répétée.',src:'Golliet'},
+    {txt:'Épellation à voix haute avant d\'écrire un mot nouveau.',src:'Golliet'},
+    {txt:'Répétitions espacées plutôt que bachotage massé ; indices de récupération en mémoire.',src:'Ducos-Filippi'}
+  ]},
+  {icon:'🎨',title:'Code couleur grammatical (Golliet)',color:'#E6F1FB',tcolor:'#0C447C',isColor:true,items:[
+    {color:'#1D9E75',label:'Vert',txt:'verbe conjugué'},
+    {color:'#D85A30',label:'Rouge',txt:'entité animée (personne, animal)'},
+    {color:'#185FA5',label:'Bleu',txt:'nom de chose / base verbale'},
+    {color:'#BA7517',label:'Orange',txt:'adjectif'},
+    {color:'#534AB7',label:'Violet',txt:'notion de lieu'},
+    {color:'#D4537E',label:'Rose',txt:'notion de temps'},
+    {color:'#888',label:'Gris',txt:'phonétique / traduction'}
+  ]},
+  {icon:'📋',title:'Consignes et double tâche',color:'#FBE5DC',tcolor:'#7C2D12',items:[
+    {txt:"L'élève dys ne peut pas écrire et écouter en même temps : ne jamais imposer deux traitements cognitifs lourds simultanément.",src:'Willig + Ducos-Filippi'},
+    {txt:'Consignes courtes, une par ligne, divisées en sous-étapes si complexes.',src:'LFZ'},
+    {txt:'Demander « Que dois-tu faire ? » plutôt que « Tu as compris ? ».',src:'Golliet'},
+    {txt:'Recopier au tableau = triple tâche sans bénéfice mémoriel (déchiffrer + écrire + se concentrer).',src:'Willig'}
+  ]},
+  {icon:'🩺',title:'TSLA — à retenir',color:'#DBEAFE',tcolor:'#1E3A8A',items:[
+    {txt:'Dans <strong>40 %</strong> des cas, un élève dys présente plusieurs troubles associés (« multi-Dys »).',src:'Ducos-Filippi'},
+    {txt:'Les TSLA sont des troubles neurodéveloppementaux — pas un manque d\'effort, pas un retard simple.',src:'Ducos-Filippi'},
+    {txt:'L\'enseignant repère, le médecin diagnostique : ne jamais poser de diagnostic soi-même.',src:'Ducos-Filippi'},
+    {txt:'PAP (sans diagnostic médical obligatoire, décidé par l\'école) vs PPS (via MDPH, situation de handicap reconnue).',src:'Ducos-Filippi'},
+    {txt:'Prévalence estimée : dyslexie/dysorthographie ~8%, dyspraxie ~6%, TDA/H ~5%, dyscalculie ~3%, dysphasie ~1%.',src:'Ducos-Filippi'}
+  ]},
+  {icon:'📝',title:'Évaluations adaptées',color:'#F3E8FF',tcolor:'#6B21A8',items:[
+    {txt:'Les adaptations lors des évaluations sont pleinement légitimes : elles ne donnent pas un avantage, elles compensent un désavantage structurel.',src:'Ducos-Filippi'},
+    {txt:'Quatre types d\'évaluation à éviter : copie longue de schémas, dictée notée à l\'identique du reste de la classe, lecture chronométrée notée, rédaction longue sans étapes.',src:'Ducos-Filippi'},
+    {txt:'Quatre modalités à privilégier : QCM, textes à trous, oral, évaluations fractionnées en plusieurs temps courts.',src:'Ducos-Filippi'},
+    {txt:'Donner des « coups de pouce » pendant l\'évaluation (reformulation d\'une consigne, rappel d\'une procédure) ne fausse pas l\'évaluation des compétences réellement visées.',src:'Ducos-Filippi'},
+    {txt:'Anticiper l\'écart entre les adaptations habituelles en classe et celles obtenues à l\'examen officiel : certaines adaptations doivent être redemandées formellement.',src:'Ducos-Filippi'}
+  ]},
+  {icon:'🏫',title:'Accueillir l\'élève en classe',color:'#DCFCE7',tcolor:'#14532D',items:[
+    {txt:'Accompagner un élève dys est un marathon, pas un sprint : les progrès se construisent sur l\'année, voire plusieurs années.',src:'Ducos-Filippi'},
+    {txt:'La bienveillance active suppose d\'agir concrètement, pas seulement d\'avoir de bonnes intentions envers l\'élève.',src:'Ducos-Filippi'},
+    {txt:'Comprendre les postures de défense ou de retrait de l\'élève permet d\'adapter sa propre posture d\'enseignant plutôt que d\'y voir un manque de volonté.',src:'Ducos-Filippi'},
+    {txt:'Toujours veiller à éviter la double tâche : ne jamais demander à l\'élève deux efforts cognitifs coûteux strictement simultanés.',src:'Ducos-Filippi'},
+    {txt:'Valoriser les progrès individuels plutôt que la réussite absolue ou la comparaison avec la classe.',src:'Ducos-Filippi'},
+    {txt:'Penser l\'avant, le pendant et l\'après de chaque séance : anticiper les obstacles, guider pendant, consolider après.',src:'Ducos-Filippi'}
+  ]},
+  {icon:'💻',title:'Outils numériques utiles',color:'#FFEDD5',tcolor:'#9A3412',items:[
+    {txt:'Logiciels de compensation type Cartable Fantastique pour faciliter la lecture et la prise de notes.',src:'Ducos-Filippi'},
+    {txt:'Synthèse vocale pour « faire lire avec les oreilles » les supports écrits trop longs.',src:'Ducos-Filippi + Acad.'},
+    {txt:'Correcteur orthographique intégré, autorisé en classe comme en évaluation pour les élèves dysorthographiques.',src:'LFZ'},
+    {txt:'Applications de cartes mentales pour structurer la pensée avant une production écrite.',src:'LFZ + Ducos-Filippi'}
+  ]}
+];
+
+// ─── NAVIGATION STATE ───────────────────────────────────────────
+let currentTrouble = null;
+let navHist = ['home'];
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id==='s-'+id));
+}
+
+function goHome(){
+  navHist=['home'];
+  showScreen('home');
+  document.getElementById('backBtn').classList.remove('show');
+  document.getElementById('logo').textContent='🎓 DysCollège';
+  document.querySelectorAll('.bn-item').forEach(n=>n.classList.toggle('active', n.dataset.nav==='home'));
+  window.scrollTo(0,0);
+}
+
+function goNav(nav){
+  document.querySelectorAll('.bn-item').forEach(n=>n.classList.toggle('active', n.dataset.nav===nav));
+  if(nav==='home'){ goHome(); return; }
+  if(nav==='adapt'){ showScreen('adapt'); document.getElementById('backBtn').classList.add('show'); document.getElementById('logo').textContent='✨ Adapter mon texte'; window.scrollTo(0,0); return; }
+  if(nav==='fiches'){ showScreen('fiches'); document.getElementById('backBtn').classList.add('show'); window.scrollTo(0,0); return; }
+  if(nav==='search'){ showScreen('search'); document.getElementById('backBtn').classList.add('show'); document.getElementById('logo').textContent='🔍 Recherche'; window.scrollTo(0,0); return; }
+}
+
+// ─── ADAPTER MON TEXTE ───────────────────────────────────────────
+const ADAPT_CHIPS_STATE = { trous:true, syll:false, numl:false, nojust:true };
+
+function toggleChip(el){
+  el.classList.toggle('on');
+  ADAPT_CHIPS_STATE[el.dataset.opt] = el.classList.contains('on');
+  renderAdaptPreview();
+}
+
+// Découpage syllabique simplifié pour le français, gère les voyelles accentuées et les digraphes courants
+function splitSyllables(word){
+  const VOWELS = 'aeiouyàâäéèêëïîôöùûüœAEIOUYÀÂÄÉÈÊËÏÎÔÖÙÛÜŒ';
+  const isVowel = c => VOWELS.includes(c);
+
+  // Préserve la ponctuation finale/initiale en la détachant temporairement
+  const leadMatch = word.match(/^[^a-zàâäéèêëïîôöùûüœA-ZÀÂÄÉÈÊËÏÎÔÖÙÛÜŒ]+/);
+  const trailMatch = word.match(/[^a-zàâäéèêëïîôöùûüœA-ZÀÂÄÉÈÊËÏÎÔÖÙÛÜŒ]+$/);
+  const lead = leadMatch ? leadMatch[0] : '';
+  const trail = trailMatch ? trailMatch[0] : '';
+  const core = word.slice(lead.length, word.length - trail.length);
+
+  if(core.length <= 3) return { lead, syllables: [core], trail };
+
+  // Digraphes vocaliques français à traiter comme une seule voyelle (ne pas couper dedans)
+  const DIGRAPHS = ['eau','eu','au','ai','ei','oi','ou','an','en','in','on','un','am','em','im','om','um','œu','ph','ch','gn'];
+
+  let chars = core.split('');
+  let groups = []; // chaque élément : {text, isVowelGroup}
+  let i = 0;
+  while(i < chars.length){
+    let matched = null;
+    for(const dg of DIGRAPHS){
+      if(core.slice(i, i+dg.length).toLowerCase() === dg){
+        matched = core.slice(i, i+dg.length);
+        break;
+      }
+    }
+    if(matched){
+      groups.push({text: matched, vowel: isVowel(matched[0])});
+      i += matched.length;
+    } else {
+      groups.push({text: chars[i], vowel: isVowel(chars[i])});
+      i += 1;
+    }
+  }
+
+  // Reconstruire la coupe syllabique : couper après une voyelle suivie d'une consonne suivie d'une voyelle
+  let result = [];
+  let current = '';
+  for(let j=0;j<groups.length;j++){
+    current += groups[j].text;
+    const g = groups[j];
+    const next = groups[j+1];
+    const nextNext = groups[j+2];
+    if(g.vowel && next && !next.vowel && nextNext && nextNext.vowel){
+      result.push(current);
+      current = '';
+    }
+  }
+  result.push(current);
+
+  return { lead, syllables: result.filter(s=>s.length), trail };
+}
+
+// Génère le HTML d'un mot (déjà échappé HTML) avec syllabes en couleurs alternées
+function renderSyllableSpan(word){
+  const { lead, syllables, trail } = splitSyllables(word);
+  const coloredSyll = syllables.map((s,i)=>
+    `<span class="adapt-syll-${i % 2 === 0 ? 'a' : 'b'}">${s}</span>`
+  ).join('');
+  return lead + coloredSyll + trail;
+}
+
+// Mots-clés "structurants" fréquents dans les consignes scolaires, à mettre en avant
+const KEYWORD_PATTERNS = [
+  /\b(soulign[a-zé]+|entour[a-zé]+|complét[a-zé]+|relie[a-zé]*|classe[a-zé]*|trouve[a-zé]*|rédige[a-zé]*|justifie[a-zé]*|calcule[a-zé]*|explique[a-zé]*|décris[a-zé]*|cite[a-zé]*|nomme[a-zé]*|indique[a-zé]*|coche[a-zé]*|recopie[a-zé]*|écris[a-zé]*|lis[a-zé]*|surligne[a-zé]*)\b/gi
+];
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderAdaptPreview(){
+  const raw = document.getElementById('adaptInput').value;
+  const preview = document.getElementById('adaptPreview');
+  const font = document.getElementById('optFont').value;
+  const size = document.getElementById('optSize').value;
+  const lh = document.getElementById('optLine').value;
+  const bg = document.getElementById('optBg').value;
+  const opts = ADAPT_CHIPS_STATE;
+
+  preview.style.fontFamily = font;
+  preview.style.fontSize = size + 'px';
+  preview.style.lineHeight = lh;
+  preview.style.background = bg;
+  preview.style.textAlign = opts.nojust ? 'left' : 'justify';
+
+  if(!raw.trim()){
+    preview.innerHTML = '<div class="adapt-empty">Ton texte adapté apparaîtra ici…</div>';
+    return;
+  }
+
+  const lines = raw.split('\n');
+  const htmlLines = lines.map((line, idx)=>{
+    let safe = escapeHtml(line);
+
+    if(opts.trous){
+      KEYWORD_PATTERNS.forEach(re=>{
+        safe = safe.replace(re, m => `<mark class="adapt-kw">${m}</mark>`);
+      });
+    }
+
+    if(opts.syll && safe.trim()){
+      safe = safe.split(' ').map(w=>{
+        const stripped = w.replace(/<[^>]*>/g,'');
+        if(stripped.length > 3 && !w.includes('<mark')){
+          return renderSyllableSpan(w);
+        }
+        return w;
+      }).join(' ');
+    }
+
+    const prefix = opts.numl ? `<span class="adapt-line-num">${idx+1}</span>` : '';
+    return `<div>${prefix}${safe || '&nbsp;'}</div>`;
+  });
+
+  preview.innerHTML = htmlLines.join('');
+}
+
+function copyAdapted(){
+  const text = document.getElementById('adaptInput').value;
+  if(!text.trim()){ alert('Colle d\'abord un texte.'); return; }
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = event.target;
+    const original = btn.textContent;
+    btn.textContent = '✅ Copié !';
+    setTimeout(()=>{ btn.textContent = original; }, 1500);
+  }).catch(()=>{ alert('Impossible de copier automatiquement — sélectionne et copie manuellement.'); });
+}
+
+function printAdapted(){
+  const preview = document.getElementById('adaptPreview');
+  if(!document.getElementById('adaptInput').value.trim()){ alert('Colle d\'abord un texte.'); return; }
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Texte adapté</title>
+  <style>body{padding:2rem;max-width:700px;margin:0 auto}</style></head><body>${preview.outerHTML}</body></html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(()=>win.print(), 300);
+}
+
+
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  navHist.pop();
+  const prev = navHist[navHist.length-1];
+  if(prev==='home') goHome();
+  else if(prev==='disc') openTrouble(currentTrouble, false);
+});
+
+// ─── RENDER: HOME (troubles grid) ───────────────────────────────
+function renderTroubleGrid(){
+  const grid = document.getElementById('troubleGrid');
+  grid.innerHTML = Object.entries(TROUBLES).map(([id,t])=>`
+    <div class="trouble-card" style="background:${t.bg}" onclick="openTrouble('${id}', true)">
+      <div class="tc-ic">${t.icon}</div>
+      <div class="tc-name" style="color:${t.color}">${t.name}</div>
+      <div class="tc-sub" style="color:${t.color}">${t.sub}</div>
+    </div>`).join('');
+}
+
+// ─── OPEN TROUBLE → list of disciplines available ──────────────
+function openTrouble(id, push){
+  currentTrouble = id;
+  const t = TROUBLES[id];
+  const data = CONSEILS[id] || {};
+  document.getElementById('troubleHdr').innerHTML = `<div class="th-ic">${t.icon}</div><div><div class="th-name">${t.name}</div><div class="th-sub">${t.sub}</div></div>`;
+  document.getElementById('troubleHdr').style.background = t.color;
+
+  const discKeys = Object.keys(data);
+  let html = '';
+  discKeys.forEach(dk=>{
+    const d = DISCIPLINES[dk];
+    if(!d) return;
+    html += `<div class="disc-item" onclick="openResult('${id}','${dk}')">
+      <div class="di-ic">${d.icon}</div>
+      <div class="di-name">${d.name}</div>
+      <div class="di-arrow">›</div>
+    </div>`;
+  });
+  document.getElementById('discList').innerHTML = html;
+
+  showScreen('disc');
+  document.getElementById('backBtn').classList.add('show');
+  document.getElementById('logo').textContent = t.icon + ' ' + t.name;
+  if(push) navHist.push('disc');
+  window.scrollTo(0,0);
+}
+
+// ─── OPEN RESULT → render conseil cards ─────────────────────────
+function openResult(troubleId, discId){
+  const t = TROUBLES[troubleId];
+  const d = DISCIPLINES[discId];
+  const blocks = (CONSEILS[troubleId] && CONSEILS[troubleId][discId]) || [];
+
+  document.getElementById('resultHdr').innerHTML = `
+    <div class="rh-ic">${t.icon}</div>
+    <div><div class="rh-t1">${t.name}</div><div class="rh-t2">${d.icon} ${d.name}</div></div>`;
+  document.getElementById('resultHdr').style.background = t.color;
+
+  let html = '';
+  blocks.forEach(block=>{
+    html += `<div class="conseil-card"><div class="cc-title">${block.icon} ${block.title}</div>`;
+    block.items.forEach(item=>{
+      html += `<div class="row"><span class="rico">✅</span><span>${item.txt} <span class="src-tag">${item.src}</span></span></div>`;
+    });
+    html += `</div>`;
+  });
+
+  // Add Golliet multi-sensory tips for langues/francais on dyslexie/dysortho
+  if((discId==='langues' || discId==='francais') && (troubleId==='dyslexie' || troubleId==='dysortho')){
+    GOLLIET_GENERAL.forEach(block=>{
+      html += `<div class="conseil-card"><div class="cc-title">${block.icon} ${block.title}</div>`;
+      block.items.forEach(item=>{
+        html += `<div class="row"><span class="rico">✅</span><span>${item.txt} <span class="src-tag">${item.src}</span></span></div>`;
+      });
+      html += `</div>`;
+    });
+  }
+
+  if(!blocks.length){
+    html = `<div class="conseil-card"><div class="row"><span>ℹ️</span><span>Pas encore de fiche spécifique pour cette combinaison — consulte les <strong>Conseils généraux</strong> de ce trouble ou l'onglet <strong>Fiches</strong> pour les principes universels.</span></div></div>`;
+  }
+
+  document.getElementById('resultBody').innerHTML = html;
+  showScreen('result');
+  document.getElementById('logo').textContent = d.icon + ' ' + d.name;
+  document.getElementById('backBtn').classList.add('show');
+  navHist.push('disc'); // back goes to discipline list
+  window.scrollTo(0,0);
+}
+
+// ─── FICHES (universal principles) ──────────────────────────────
+function renderFiches(){
+  let html = '';
+  FICHES_UNIVERSELS.forEach(block=>{
+    html += `<div class="conseil-card"><div class="cc-title" style="color:${block.tcolor}">${block.icon} ${block.title}</div>`;
+    if(block.isColor){
+      block.items.forEach(c=>{
+        html += `<div class="color-row"><div class="color-dot" style="background:${c.color}"></div><strong>${c.label}</strong> — ${c.txt}</div>`;
+      });
+    } else {
+      block.items.forEach(item=>{
+        html += `<div class="row"><span class="rico">✅</span><span>${item.txt} <span class="src-tag">${item.src}</span></span></div>`;
+      });
+    }
+    html += `</div>`;
+  });
+  document.getElementById('fichesBody').innerHTML = html;
+}
+
+// ─── SEARCH ──────────────────────────────────────────────────────
+function buildSearchIndex(){
+  const idx = [];
+  Object.entries(CONSEILS).forEach(([troubleId, discs])=>{
+    Object.entries(discs).forEach(([discId, blocks])=>{
+      blocks.forEach(block=>{
+        block.items.forEach(item=>{
+          idx.push({
+            troubleId, discId, blockTitle: block.title, blockIcon: block.icon,
+            txt: item.txt, src: item.src
+          });
+        });
+      });
+    });
+  });
+  GOLLIET_GENERAL.forEach(block=>{
+    block.items.forEach(item=>{
+      idx.push({ troubleId:null, discId:null, blockTitle: block.title, blockIcon: block.icon, txt: item.txt, src: item.src });
+    });
+  });
+  return idx;
+}
+const SEARCH_INDEX = buildSearchIndex();
+
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const resEl = document.getElementById('searchResults');
+  if(q.length < 2){ resEl.innerHTML = ''; return; }
+  const stripHtml = s => s.replace(/<[^>]*>/g,'');
+  const results = SEARCH_INDEX.filter(r => stripHtml(r.txt).toLowerCase().includes(q));
+  if(!results.length){
+    resEl.innerHTML = `<div class="sr-empty">Aucun résultat pour « ${q} »</div>`;
+    return;
+  }
+  resEl.innerHTML = results.slice(0,40).map(r=>{
+    const t = r.troubleId ? TROUBLES[r.troubleId] : null;
+    const d = r.discId ? DISCIPLINES[r.discId] : null;
+    return `<div class="sr-item">
+      <div class="sr-tags">
+        ${t ? `<span class="sr-tag" style="background:${t.bg};color:${t.color}">${t.icon} ${t.name}</span>` : `<span class="sr-tag" style="background:#EEEDFE;color:#534AB7">Méthode générale</span>`}
+        ${d ? `<span class="sr-tag" style="background:#f0efe9;color:#6b6860">${d.icon} ${d.name}</span>` : ''}
+        <span class="sr-tag" style="background:#f0efe9;color:#a09e98">${r.src}</span>
+      </div>
+      <div class="sr-text">${r.txt}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── MORE MENU ───────────────────────────────────────────────────
+function renderMoreMenu(){
+  document.getElementById('more-trouble-list').innerHTML = Object.entries(TROUBLES).map(([id,t])=>`
+    <div class="more-item" onclick="closeMore(); navHist=['home']; openTrouble('${id}', true)">
+      <span>${t.icon}</span><span>${t.name}</span>
+    </div>`).join('');
+}
+function toggleMore(){
+  document.getElementById('more-overlay').style.display='block';
+  document.getElementById('more-menu').style.display='block';
+}
+function closeMore(){
+  document.getElementById('more-overlay').style.display='none';
+  document.getElementById('more-menu').style.display='none';
+}
+
+// ─── INIT ────────────────────────────────────────────────────────
+renderTroubleGrid();
+renderFiches();
+renderMoreMenu();
+
+</script>
+</body>
+</html>
